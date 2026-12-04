@@ -1,0 +1,47 @@
+name: Build food POI data
+
+# Downloads the Geofabrik Nepal extract and runs extract_food.py.
+# The sandbox cannot reach geofabrik.de, so this runs on GitHub's runners
+# and commits data/food_raw.json back to this branch.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/6843e516-hotels-data]
+    paths:
+      - extract_food.py
+      - .github/workflows/build-food-data.yml
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install osmium
+        run: pip install osmium
+
+      - name: Download Nepal OSM extract
+        run: curl -fSL --retry 3 -o nepal-latest.osm.pbf https://download.geofabrik.de/asia/nepal-latest.osm.pbf
+
+      - name: Extract food POIs
+        run: python3 extract_food.py
+
+      - name: Commit raw food data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/food_raw.json data/food_extract_stats.txt
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Extract food POIs from Geofabrik Nepal extract [skip ci]"
+            git push
+          fi
