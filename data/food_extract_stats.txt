@@ -1,0 +1,46 @@
+total food POIs: 13332
+[('restaurant', 7826), ('cafe', 2087), ('fast_food', 1274), ('bakery_sweets', 915), ('fruit_veg', 486), ('marketplace', 363), ('bar_pub', 256), ('food_court', 89), ('icecream_juice', 36)]
+tag completeness:
+  food_type              13332
+  amenity                11933
+  name                   9816
+  name:en                3384
+  phone                  1695
+  shop                   1442
+  addr:street            1298
+  name:ne                1274
+  cuisine                1253
+  opening_hours          1096
+  internet_access        879
+  addr:city              451
+  operator               303
+  outdoor_seating        300
+  addr:postcode          295
+  mobile                 289
+  contact:phone          280
+  website                244
+  email                  212
+  wheelchair             206
+  check_date             204
+  addr:housenumber       171
+  diet:vegetarian        146
+  takeaway               80
+  level                  78
+  capacity               66
+  contact:facebook       65
+  delivery               65
+  description            52
+  addr:district          51
+  diet:vegan             46
+  payment:cash           45
+  addr:province          36
+  contact:instagram      31
+  contact:email          23
+  brand                  22
+  organic                13
+  drive_through          8
+  image                  7
+  facebook               6
+  branch                 5
+  contact:website        2
+  contact:mobile         1
