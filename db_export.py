@@ -2,13 +2,13 @@
 Build a database-ready export of the Nepal hotels dataset.
 
 Produces:
-  output/database/hotels_dump.sql   - portable standard SQL (schema + data)
-  output/database/hotels.db         - ready-to-use SQLite database
-  output/database/csv/*.csv         - per-table CSVs (provinces, districts, hotels, photos)
-  output/database/README.md         - import instructions
-  output/photos/photo_map.csv       - hotel_id <-> photo file mapping
-  output/photos/download_photos.py  - run locally to fetch the actual photo files
-  output/photos/README.md
+  deliverable/database/hotels_dump.sql   - portable standard SQL (schema + data)
+  deliverable/database/hotels.db         - ready-to-use SQLite database
+  deliverable/database/csv/*.csv         - per-table CSVs (provinces, districts, hotels, photos)
+  deliverable/database/README.md         - import instructions
+  deliverable/photos/photo_map.csv       - hotel_id <-> photo file mapping
+  deliverable/photos/download_photos.py  - run locally to fetch the actual photo files
+  deliverable/photos/README.md
 
 Photos cannot be downloaded in the build sandbox (no outbound access to hotel
 websites), so the photo files themselves are fetched by download_photos.py on
@@ -17,8 +17,8 @@ the user's machine into the same folder layout recorded in the `photos` table.
 import json, csv, os, re, sqlite3, unicodedata
 
 RECS = json.load(open('data/final.json'))
-os.makedirs('output/database/csv', exist_ok=True)
-os.makedirs('output/photos', exist_ok=True)
+os.makedirs('deliverable/database/csv', exist_ok=True)
+os.makedirs('deliverable/photos', exist_ok=True)
 
 # ---------------------------------------------------------------- helpers
 def slug(s, fallback='x'):
@@ -236,7 +236,7 @@ header = """-- Nepal Hotels & Accommodation - database dump
 -- Keep a visible "Data (c) OpenStreetMap contributors" credit in your app.
 -- Photo licences are per-row in the photos table - most are "(c) hotel website - permission required".
 """
-with open('output/database/hotels_dump.sql', 'w', encoding='utf-8') as f:
+with open('deliverable/database/hotels_dump.sql', 'w', encoding='utf-8') as f:
     f.write(header + '\n' + SCHEMA + '\n\n')
     f.write(sql_inserts('provinces', ['province_id', 'name', 'hotel_count'], PROV_ROWS) + '\n')
     f.write(sql_inserts('districts', ['district_id', 'name', 'pcode', 'province_id', 'hotel_count'], DIST_ROWS) + '\n')
@@ -245,7 +245,7 @@ with open('output/database/hotels_dump.sql', 'w', encoding='utf-8') as f:
 print('dump written')
 
 # ---------------------------------------------------------------- SQLite
-dbp = 'output/database/hotels.db'
+dbp = 'deliverable/database/hotels.db'
 if os.path.exists(dbp): os.remove(dbp)
 con = sqlite3.connect(dbp)
 con.executescript(SCHEMA)
@@ -264,11 +264,11 @@ def write_csv(path, header_row, rows):
         w = csv.writer(f); w.writerow(header_row)
         for row in rows: w.writerow(['' if v is None else v for v in row])
 
-write_csv('output/database/csv/provinces.csv', ['province_id', 'name', 'hotel_count'], PROV_ROWS)
-write_csv('output/database/csv/districts.csv', ['district_id', 'name', 'pcode', 'province_id', 'hotel_count'], DIST_ROWS)
-write_csv('output/database/csv/hotels.csv', [c for c, _ in HOTEL_COLS], HOTEL_ROWS)
-write_csv('output/database/csv/photos.csv', PHOTO_COLS, PHOTO_ROWS)
-write_csv('output/photos/photo_map.csv',
+write_csv('deliverable/database/csv/provinces.csv', ['province_id', 'name', 'hotel_count'], PROV_ROWS)
+write_csv('deliverable/database/csv/districts.csv', ['district_id', 'name', 'pcode', 'province_id', 'hotel_count'], DIST_ROWS)
+write_csv('deliverable/database/csv/hotels.csv', [c for c, _ in HOTEL_COLS], HOTEL_ROWS)
+write_csv('deliverable/database/csv/photos.csv', PHOTO_COLS, PHOTO_ROWS)
+write_csv('deliverable/photos/photo_map.csv',
           ['hotel_id', 'hotel_name', 'district', 'file_path', 'source_url', 'page_url', 'author', 'license', 'photo_source', 'verified'],
           [(p['hotel_id'], p['hotel_name'], p['folder'], p['file_path'], p['source_url'],
             p['page_url'], p['author'], p['license'], p['photo_source'], p['verified']) for p in photos])

@@ -1,7 +1,8 @@
 # Database export — Nepal Hotels
 
 All data from `data/final.json` (8,281 accommodation records) repackaged for direct import
-into your database. Pick ONE of the three options below.
+into your database. This folder is the **database** half of the `deliverable/` package —
+the photo files live in the sibling folder `../photos/`. Pick ONE of the three import options below.
 
 ## Files
 

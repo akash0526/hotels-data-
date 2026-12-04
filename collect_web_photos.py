@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-File web-search photo picks into output/photos/ and record them in
+File web-search photo picks into deliverable/photos/ and record them in
 data/web_photos.json. Usage:
 
     python3 collect_web_photos.py picks.json
@@ -8,13 +8,13 @@ data/web_photos.json. Usage:
 picks.json: [{"osm_id": "...", "file_path": "image-search/xxx.jpg",
               "source_url": "https://page-where-found", "title": "..."}]
 
-The image file is copied to output/photos/<district>/<hotelid>-<slug>.<ext>,
+The image file is copied to deliverable/photos/<district>/<hotelid>-<slug>.<ext>,
 matching the naming convention used by the original photo set.
 """
 import json, os, shutil, sys
 
 IDX = json.load(open('data/hotel_index.json'))
-OUT = 'output/photos'
+OUT = 'deliverable/photos'
 DB = 'data/web_photos.json'
 
 picks = json.load(open(sys.argv[1]))

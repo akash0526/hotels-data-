@@ -8,7 +8,7 @@ The database export's `photos` table references **223 photos** in two groups:
 | Original set (hotel websites / Wikimedia / OSM image tags) | 164 | Not downloaded yet — the build environment has no outbound access to hotel websites. Run the downloader on your machine (below) |
 
 ```bash
-cd photos
+cd deliverable/photos
 python3 download_photos.py            # fetches the remaining 164 (a few minutes)
 python3 download_photos.py --limit 5  # optional: test run first
 ```
