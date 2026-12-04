@@ -1,8 +1,12 @@
-# Nepal Hotels — final package
+# Nepal tourism data — final packages
 
-Two self-contained folders. Take them separately — nothing else in the repo is needed.
+## 📁 `restaurants/` — NEW: 13,098 food places
 
-## 📁 `database/` — for your DB
+Every OSM-mapped place to buy & eat food in Nepal: restaurants, cafés, fast food,
+bakeries, sweet shops, fruit & veg sellers, marketplaces. `restaurants_dump.sql` /
+`restaurants.db` / `csv/` — same import flow as the hotels. Photos: next pass.
+
+## 📁 `database/` — hotels, for your DB
 
 Everything to import **8,281 hotels + 223 photo references** into your database:
 
@@ -11,7 +15,7 @@ Everything to import **8,281 hotels + 223 photo references** into your database:
 - `csv/` — per-table CSVs (`hotels`, `photos`, `districts`, `provinces`)
 - `README.md` — schema diagram, import commands, example queries
 
-## 📁 `photos/` — the photo files
+## 📁 `photos/` — the hotel photo files
 
 - District folders (`kathmandu/`, `kaski/`, …) with the **59 photos already downloaded**
 - `photo_map.csv` — `hotel_id` ↔ file ↔ source page ↔ licence, all 223 rows
