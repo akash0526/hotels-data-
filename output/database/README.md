@@ -10,7 +10,7 @@ into your database. Pick ONE of the three options below.
 | `hotels_dump.sql` | MySQL / MariaDB / PostgreSQL — schema + all data in one file |
 | `hotels.db` | SQLite — zero setup, open directly with any SQLite client / Python / DB Browser |
 | `csv/hotels.csv` | 8,281 rows, one per hotel |
-| `csv/photos.csv` | 164 photo references (one row per photo, links via `hotel_id`) |
+| `csv/photos.csv` | 223 photo references (one row per photo, links via `hotel_id`) |
 | `csv/districts.csv`, `csv/provinces.csv` | Lookup tables with per-area hotel counts |
 
 ## Schema (4 tables)
@@ -24,10 +24,11 @@ photos     (photo_id PK, hotel_id FK, file_path, file_name, source_url,
 ```
 
 - `hotels.hotel_id` is a stable surrogate key (1–8281). Use it to join `photos`.
-- `photos.file_path` is the local path the photo **will** have after you run
-  `../photos/download_photos.py` — e.g. `kathmandu/000019-shangri-la-boutique-hotel.jpg`.
-  Keep this string in your DB; after downloading, upload the `photos/` folder to
-  wherever you host images and prefix `file_path` with your base URL.
+- `photos.file_path` is the local path under `../photos/`. The 59 photos with
+  `photo_source='Web image search'` are already downloaded there; for the rest,
+  run `../photos/download_photos.py` on your machine first. Keep this string in
+  your DB; after downloading, upload the `photos/` folder to wherever you host
+  images and prefix `file_path` with your base URL.
 - Flags (`is_known_brand`, `is_trekking_lodge`, `is_urban_market`, `bookable_online`,
   `verified`, `downloaded`) are integers 0/1.
 - Empty fields are stored as proper `NULL`.

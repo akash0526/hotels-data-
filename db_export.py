@@ -24,7 +24,14 @@ os.makedirs('output/photos', exist_ok=True)
 def slug(s, fallback='x'):
     s = unicodedata.normalize('NFKD', s or '')
     s = re.sub(r'[^A-Za-z0-9]+', '-', s).strip('-').lower()
-    return (s[:48].strip('-') or fallback)
+    return (s[:48].strip('-') or '')
+
+def best_slug(r):
+    """first of name_en, name that yields a usable ASCII slug"""
+    for cand in (clean(r.get('name_en')), clean(r.get('name'))):
+        s = slug(cand)
+        if s: return s
+    return 'unnamed'
 
 IMG_EXT = re.compile(r'\.(jpe?g|png|webp|gif)(?:[?#]|$)', re.I)
 def ext_of(url):
@@ -60,8 +67,8 @@ dist_id = {k: v['district_id'] for k, v in districts.items()}
 # ---------------------------------------------------------------- photo rows
 photos = []
 for i, r in enumerate(RECS, 1):
-    folder = slug(clean(r.get('district')) or 'no-district', 'no-district')
-    base = f"{i:06d}-{slug(clean(r.get('name_en')) or clean(r.get('name')) or 'unnamed', 'unnamed')}"
+    folder = slug(clean(r.get('district')) or 'no-district') or 'no-district'
+    base = f"{i:06d}-{best_slug(r)}"
     if clean(r.get('photo_url')):
         fn = f"{base}.{ext_of(r['photo_url'])}"
         photos.append({
@@ -78,6 +85,17 @@ for i, r in enumerate(RECS, 1):
             'source_url': r['image_osm'].strip(), 'page_url': '',
             'author': '', 'license': 'unknown - check source', 'photo_source': 'OSM image tag (unverified)',
             'verified': 0, 'downloaded': 0})
+
+# merge photos found via web image search (data/web_photos.json), files already on disk
+if os.path.exists('data/web_photos.json'):
+    for p in json.load(open('data/web_photos.json')):
+        photos.append({
+            'photo_id': len(photos) + 1, 'hotel_id': p['hotel_id'], 'hotel_name': p['hotel_name'],
+            'folder': p['folder'], 'file_name': p['file_name'], 'file_path': p['file_path'],
+            'source_url': p['source_url'], 'page_url': p.get('page_url', ''),
+            'author': p.get('author', ''), 'license': p.get('license', ''),
+            'photo_source': p.get('photo_source', 'Web image search'),
+            'verified': p.get('verified', 0), 'downloaded': 1})
 
 # ---------------------------------------------------------------- hotel rows
 HOTEL_COLS = [
